@@ -4,16 +4,16 @@
 
 ## 1. Overview & Interoperability Principles
 
-To serve as a universal "nutritional label" for high-assurance data, the **Trust-Hash Protocol** defines a deterministic serialization format—the **Trust-Hash Certificate (`THC-v1`)**—and a stateless **Validation API**.
+To serve as a cross-domain "nutritional label" for high-assurance data, the **Trust-Hash Protocol** defines a serialization format—the **Trust-Hash Certificate (`THC-v1`)** [Defined format]—and a stateless **Validation API** [Defined interface]. Deterministic canonical serialization and the protobuf / JSON-LD bindings are not yet finalized [Not implemented] (`../ISSUES.en.md` Issue #07).
 
 The schema is designed for low-latency ingestion across heterogeneous downstream consumers, including AI pre-training pipelines, R&D failure repositories, edge telemetry gateways, and actuarial risk engines.
 
 ### Compatibility with Existing Provenance Standards
-Trust-Hash does not replace existing container-level signing standards (such as **C2PA**, **W3C DID**, or **X.509 PKI**). Instead, `THC-v1` operates as an orthogonal payload-process attestation layer that can be embedded directly into C2PA custom assertions or W3C Verifiable Credentials.
+Trust-Hash does not replace existing container-level signing standards (such as **C2PA**, **W3C DID**, or **X.509 PKI**). Instead, `THC-v1` operates as an orthogonal payload-process attestation layer that is intended to be embeddable into C2PA custom assertions or W3C Verifiable Credentials [Hypothesis] [Not implemented] (`../ISSUES.en.md` Issue #07).
 
 ## 2. Standard JSON Schema (`Trust-Hash Certificate v1.0`)
 
-Every verified dataset or telemetry stream passing the Triple-Filter Audit (TFA) is issued a cryptographically signed `THC-v1` manifest.
+Under the design, every dataset or telemetry stream passing the Triple-Filter Audit (TFA) would be issued a cryptographically signed `THC-v1` manifest [Defined format] [Not implemented issuance].
 
 ```json
 {
@@ -74,11 +74,11 @@ Every verified dataset or telemetry stream passing the Triple-Filter Audit (TFA)
 | `assurance_tier` | `Enum` | Verification level: `TIER_1_ANCHOR`, `TIER_2_VERIFIED`, or `TIER_3_ENTRY`. |
 | `payload_binding.content_hash` | `String` | Cryptographic digest of the underlying V-Fuel dataset or ZKP commitment. |
 | `payload_binding.privacy_mode` | `Enum` | `PUBLIC_CLEAR` (open dataset) or `ZKP_SHIELDED` (confidential R&D/telemetry). |
-| `tfa_attestation.composite_trust_score` | `Float` | Normalized output $[0.0, 1.0]$ derived from the multiplicative TFA gate. |
+| `tfa_attestation.composite_trust_score` | `Float` | Output stated to be normalized to $[0.0, 1.0]$ from the multiplicative TFA gate; the normalization function (in particular for the unbounded $\Delta I(PT)$ factor) is not yet defined in the public specification, so scores are not yet reproducible or comparable across tiers [Not implemented] (`../ISSUES.en.md` Issue #03). |
 | `tfa_attestation.ao_physical_alibi` | `Object` | Hardware TEE binding status confirming power, thermal, and RF cross-correlation. |
 | `lineage_graph.parent_certificates` | `Array` | Upstream `certificate_id` references forming the recursive Merkle-DAG. |
-| `lineage_graph.rollup_batch_id` | `String` | Temporal chaffing batch identifier preventing metadata timing correlation. |
-| `zkp_proof` | `Object` | Zero-Knowledge Proof verifying TFA passage without revealing raw payload bytes. |
+| `lineage_graph.rollup_batch_id` | `String` | Temporal chaffing batch identifier intended to reduce metadata timing correlation [Hypothesis] (`../ISSUES.en.md` Issue #04). |
+| `zkp_proof` | `Object` | Zero-Knowledge Proof intended to attest TFA passage without revealing raw payload bytes; circuit and binding are unresolved [Hypothesis] [Not implemented] (`../ISSUES.en.md` Issue #04). |
 
 *(Note: Raw sensor waveforms, exact filter thresholds, and canary-trap flags are stripped prior to certificate serialization and remain isolated within `[Foundry Core / Proprietary Calibration]`.)*
 
@@ -88,7 +88,7 @@ Downstream systems query the stateless **Validation API** to verify certificate 
 
 ### 3.1 Verify Certificate Endpoint
 
-Validates the cryptographic signature, ZKP circuit proof, and revocation/slashing status of a certificate.
+Specifies an endpoint intended to validate the cryptographic signature, ZKP circuit proof, and revocation/slashing status of a certificate [Defined interface] [Not implemented]. As specified, the response is an operator assertion (`valid`, `status`, score); independent client-side verification depends on the certificate and proof being returned and checkable, which this endpoint does not yet specify.
 
 * **Endpoint:** `POST /v1/certificates/verify`
 * **Content-Type:** `application/json`
@@ -118,7 +118,7 @@ Validates the cryptographic signature, ZKP circuit proof, and revocation/slashin
 
 ### 3.2 Lineage Purity Audit Endpoint
 
-Traverses the upstream Merkle-DAG to detect whether any ancestor node has been retroactively downgraded (e.g., due to verifier slashing or post-hoc anomaly detection).
+Specifies traversal of the upstream Merkle-DAG intended to detect whether any ancestor node has been retroactively downgraded (e.g., due to verifier slashing or post-hoc anomaly detection) [Defined interface] [Not implemented]. The definition of `synthetic_contamination_ratio` (numerator/denominator, weighting, handling of undeclared parents) is not yet specified, and traversal is truncated at `max_depth`, so a ratio of `0.0` means only "none detected within the scanned depth and declared ancestry", not established purity [Hypothesis] [Not implemented].
 
 * **Endpoint:** `GET /v1/lineage/{certificate_id}/purity`
 * **Query Parameters:** `max_depth` (integer, default `10`)
@@ -137,4 +137,4 @@ Traverses the upstream Merkle-DAG to detect whether any ancestor node has been r
 ## 4. Edge Ingestion & Tier Upgrade Flow
 
 1. **Rapid Onboarding (`Tier 3`):** External R&D tools, IDE plugins, or edge gateways submit hashed process receipts via `POST /v1/ingest/entry` to establish immediate priority timestamps.
-2. **Asynchronous Distillation (`Tier 2` / `Tier 1`):** When physical TEE telemetry and iterative causal logs are attached, the payload is routed through the TFA pipeline and upgraded to a `Tier 1` or `Tier 2` certificate without breaking its original `Merkle-DAG` identity.
+2. **Asynchronous Distillation (`Tier 2` / `Tier 1`):** When physical TEE telemetry and iterative causal logs are attached, the payload would be routed through the TFA pipeline and upgraded to a `Tier 1` or `Tier 2` certificate, with the design goal of not breaking its original `Merkle-DAG` identity [Hypothesis] [Not implemented] (`../ISSUES.en.md` Issue #06). Physical (Tier 1) evidence about the generation process cannot be created retroactively; an upgrade can at most attest evidence that existed at generation time and became verifiable later, and the state transition (certificate ID, issuance time, signatures, parent references) is not yet defined.

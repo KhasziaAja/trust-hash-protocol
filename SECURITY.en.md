@@ -9,7 +9,7 @@ To preserve the adversarial integrity of the **Trust-Hash Protocol**, this repos
 #### 2. Vulnerability Disclosure Policy (Tier 1 Specifications)
 We welcome formal mathematical critiques, cryptographic proofs, and security audits targeting the open protocol specifications (TH-SPEC-01 through TH-SPEC-03).
 * **Non-Sensitive Architectural Bugs:** Standard schema edge cases or documentation ambiguities may be submitted via public GitHub Issues or Pull Requests.
-* **Critical Cryptographic / Bypass Vulnerabilities:** If you identify a theoretical or practical bypass against the Triple-Filter Audit (TFA) structural model, Satori ZKP circuits, or Temporal Chaffing anonymity guarantees, **do not disclose the exploit publicly**. Submit an encrypted report to the protocol stewardship security desk using the PGP key below.
+* **Critical Cryptographic / Bypass Vulnerabilities:** If you identify a theoretical or practical bypass against the Triple-Filter Audit (TFA) structural model, Satori ZKP circuits, or the claimed Temporal Chaffing anonymity properties [Hypothesis] (see `ISSUES.en.md` Issue #04), **do not disclose the exploit publicly**. Submit an encrypted report to the protocol stewardship security desk using the PGP key below.
 
 #### 3. Institutional & Foundry Core Access
 Access to **Tier 1 Anchor** signing nodes, high-throughput commercial distillation foundries, and actuarial risk underwriting endpoints is restricted to verified institutional partners (accredited research laboratories, enterprise R&D divisions, and regulated financial/reinsurance entities).
