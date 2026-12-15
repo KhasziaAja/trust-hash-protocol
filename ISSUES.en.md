@@ -1,6 +1,6 @@
 # Trust-Hash Protocol: Open Engineering & Institutional Issue List (v1.0)
 
-**Document ID:** `TH-ISSUES-01` | **Layer:** Tier 1 (Public Protocol Specification)
+**Document ID:** `TH-ISSUES-01` | **Layer:** Public ( Protocol Specification)
 
 > **Purpose:** This document formalizes the open technical interfaces, cryptographic bounds, and institutional friction points required to implement and scale the **Trust-Hash Protocol**.  
 > **Contribution Policy:** Excluding proprietary cutoff parameters isolated within `[Foundry Core / Proprietary Calibration]`, formal proofs, reference algorithms, and Pull Requests addressing `Issue #01` through `Issue #10` are invited from external researchers, cryptographers, and legal engineers.
@@ -36,14 +36,14 @@
   1. Formulate a **Temporal Chaffing & Zero-Knowledge Rollup** batching protocol that mixes authentic proof requests with zero-weight dummy proofs (`chaff`) across randomized epoch windows, deriving optimal trade-off bounds between verification latency and topological anonymity.
 
 ### Issue #05: `[Game Theory / Governance]` Canary-Trap Injection & Slashing Against Verifier Collusion
-* **Context & Bottleneck:** Institutional nodes authorized to co-sign `Tier 1` or `Tier 2` certificates face bribery or coercion risks from dominant market actors seeking fraudulent attestations for synthetic data or suppression of adverse operational logs.
+* **Context & Bottleneck:** Institutional nodes authorized to co-sign `Assurance Level A` or `Assurance Level B` certificates face bribery or coercion risks from dominant market actors seeking fraudulent attestations for synthetic data or suppression of adverse operational logs.
 * **Open Research Questions:**
   1. Derive the game-theoretic equilibrium and optimal probabilistic injection rate $p$ for cryptographically indistinguishable synthetic **canary payloads**, ensuring that the expected payoff of verifier collusion remains strictly negative under automated stake slashing and retroactive lineage downgrades.
 
-### Issue #06: `[Architecture / Scalability]` Asynchronous Tier Upgrade (`Tier 3` to `Tier 1`) Optimization
+### Issue #06: `[Architecture / Scalability]` Asynchronous Assurance-Level Upgrade (`Assurance Level C` to `Assurance Level A`) Optimization
 * **Context & Bottleneck:** Enforcing full hardware TEE attestation and Zero-Knowledge Proof generation on every preliminary data artifact creates prohibitive computational overhead, risking economic asphyxiation during early workflow stages.
 * **Open Research Questions:**
-  1. Specify a deterministic state-transition schema allowing lightweight `Tier 3` (timestamp-bound) entries to be asynchronously audited and upgraded to `Tier 2` or `Tier 1` certificates without mutating their original `Merkle-DAG` node identifiers.
+  1. Specify a deterministic state-transition schema allowing lightweight `Assurance Level C` (timestamp-bound) entries to be asynchronously audited and upgraded to `Assurance Level B` or `Assurance Level A` certificates without mutating their original `Merkle-DAG` node identifiers.
 
 ---
 
@@ -57,7 +57,7 @@
 ### Issue #08: `[Bootstrap / Data]` Autonomous Pre-Distillation of Open Primary Archives
 * **Context & Bottleneck:** Decentralized verification networks suffer from initial cold-start deadlocks where data producers delay integration due to a lack of querying consumers, and vice versa.
 * **Open Research Questions:**
-  1. Architect an open batch-distillation pipeline capable of ingesting public primary scientific corpora (e.g., peer-reviewed biomedical repositories, patent office bulk filings, and public meteorological/seismic sensor archives) to publish a baseline **Tier 2 V-Fuel Catalog** at network genesis.
+  1. Architect an open batch-distillation pipeline capable of ingesting public primary scientific corpora (e.g., peer-reviewed biomedical repositories, patent office bulk filings, and public meteorological/seismic sensor archives) to publish a baseline **Assurance Level B V-Fuel Catalog** at network genesis.
 
 ---
 

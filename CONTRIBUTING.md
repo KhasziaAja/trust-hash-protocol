@@ -2,10 +2,10 @@
 
 We welcome formal mathematical critiques, cryptographic proofs, schema refinements, and reference implementations from researchers, cryptographers, systems engineers, and legal scholars.
 
-## 1. Two-Tier Disclosure Boundary
+## 1. Public / Foundry Core Disclosure Boundary
 Before submitting any contribution, please note the architectural separation defined in `SECURITY.md`[cite: 12]:
-* **Tier 1 (Public Specification — This Repository):** Open protocol axioms, structural equations, THC-v1 serialization schemas, Validation API interfaces, and Merkle-DAG lineage mechanics[cite: 12]. All contributions here are licensed under the **MIT License**[cite: 12].
-* **Tier 2 (`[Foundry Core / Proprietary Calibration]`):** Dynamic cutoff thresholds ($\theta_{\text{nns}}, \theta_{\text{pt}}, \theta_{\text{ao}}$), feature-weighting matrices, and canary-trap injection rates are intentionally excluded from this repository to prevent adversarial overfitting[cite: 12]. Pull requests proposing static hardcoded thresholds for production deployment will not be merged into Tier 1 specifications.
+* **Public ( Specification — This Repository):** Open protocol axioms, structural equations, THC-v1 serialization schemas, Validation API interfaces, and Merkle-DAG lineage mechanics[cite: 12]. All contributions here are licensed under the **MIT License**[cite: 12].
+* **Foundry Core (`[Foundry Core / Proprietary Calibration]`):** Dynamic cutoff thresholds ($\theta_{\text{nns}}, \theta_{\text{pt}}, \theta_{\text{ao}}$), feature-weighting matrices, and canary-trap injection rates are intentionally excluded from this repository to prevent adversarial overfitting[cite: 12]. Pull requests proposing static hardcoded thresholds for production deployment will not be merged into Assurance Level A specifications.
 
 ## 2. Priority Research Areas
 Please review `ISSUES.en.md` (Issues #01 through #10) for open engineering, cryptographic, and institutional challenges[cite: 3, 9]. When submitting a Pull Request addressing an open issue:
