@@ -1,6 +1,6 @@
 # 再帰的情報家系図および Satori ZKP 仕様書
 
-**ドキュメントID:** `TH-SPEC-03` | **レイヤー:** Tier 1（公開プロトコル仕様）
+**ドキュメントID:** `TH-SPEC-03` | **レイヤー:** Public（公開プロトコル仕様）
 
 ## 1. 概要とプライバシー・真正性の二律背反
 
@@ -17,7 +17,7 @@
 
 ```
       [一次センサー / 実験ラン A]         [一次学術文献 / コーパス B]
-           (Tier 1: Anchor)                    (Tier 2: Verified)
+           (Assurance Level A: Anchor)                    (Assurance Level B: Verified)
                   │                                    │
                   └─────────────────┬──────────────────┘
                                     ▼

@@ -1,6 +1,6 @@
 # Recursive Data Lineage & Satori ZKP Specification
 
-**Document ID:** `TH-SPEC-03` | **Layer:** Tier 1 (Public Protocol Specification)
+**Document ID:** `TH-SPEC-03` | **Layer:** Public ( Protocol Specification)
 
 ## 1. Overview & Privacy-Provenance Duality
 
@@ -16,7 +16,7 @@ Every verified dataset or telemetry artifact is assigned a node within an append
 
 ```
       [Primary Sensor / Lab Run A]       [Primary Literature / Corpus B]
-           (Tier 1: Anchor)                    (Tier 2: Verified)
+           (Assurance Level A: Anchor)                    (Assurance Level B: Verified)
                   │                                    │
                   └─────────────────┬──────────────────┘
                                     ▼
@@ -49,7 +49,7 @@ The circuit $\mathcal{R}_{\text{TFA}}$ enforces the following statement:
 
 $$\exists (X, W_{\text{phys}}) \quad \text{s.t.} \quad \begin{cases} \text{Commit}(X, r) = C_X \\ \text{VerifyTEE}(W_{\text{phys}}, \text{pk}_{\text{hw}}) = 1 \\ \Phi(NNS(X)) \ge \theta_{\text{nns}} \\ \Delta I(PT(X)) \ge \theta_{\text{pt}} \\ \mathcal{C}(W_{\text{phys}}) \ge \theta_{\text{ao}} \end{cases}$$
 
-* **Public Inputs:** Commitment hash $C_X$, hardware root public key $\text{pk}_{\text{hw}}$, assurance tier classification, and parent Merkle-DAG root.
+* **Public Inputs:** Commitment hash $C_X$, hardware root public key $\text{pk}_{\text{hw}}$, assurance level classification, and parent Merkle-DAG root.
 * **Private Witnesses:** Raw payload $X$, blinding factor $r$, intermediate R&D state transitions, and raw multi-modal sensor waveforms $W_{\text{phys}}$.
 
 *(Note: Dynamic predicate thresholds* $\theta_{\text{nns}}, \theta_{\text{pt}}, \theta_{\text{ao}}$ *are injected via blind commitment updates from `[Foundry Core / Proprietary Calibration]` so circuit verification remains decoupled from static public constants. As written, the statement does not yet bind $W_{\text{phys}}$ to the generation process of $X$ (same execution, time window, and computation), and the threshold commitment, circuit identity, and verification-key version are not public inputs; a verifier therefore cannot yet tell from the public specification exactly which thresholds were proven, or that the physical telemetry accompanied this payload. Proof of the generation process is not yet established [Hypothesis] [Not implemented].)*

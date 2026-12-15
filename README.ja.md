@@ -76,9 +76,9 @@ $$T_{\text{hash}} = \Phi(NNS) \times \Delta I(PT) \times \mathcal{C}(W, IR, RF) 
 #### 4. 信頼の階層格付けとプライバシー保護
 暗号学的保証の目標と現実的な導入コストのバランスを取るため、Trust-Hashは3段階の検証ティア（階層）を定義する。
 
-* **Tier 1（Anchor / ハードウェア直結証明）：** TEE署名済みの物理センサー、実験計測機器、または認証済み研究機関ノードからの直接摂取。完全なTFA監査およびゼロ知識証明（ZKP）によるアテステーションを伴う [定義済み（ティア基準）] [未実装]（`ISSUES.ja.md` Issue #01〜#04、#06）。
-* **Tier 2（Verified / プロセス検証済み）：** 監査済みのR&Dワークフロー、再現可能な計算パイプライン、および検証済みの因果家系図を持つ査読・精査データセット。
-* **Tier 3（Entry / タイムスタンプ入口規格）：** 迅速な初期導入のための軽量な暗号学的ハッシュ化および出所タグ付け。後の追加監査によって上位ティアへアップグレード可能。
+* **Assurance Level A（Anchor / ハードウェア直結証明）：** TEE署名済みの物理センサー、実験計測機器、または認証済み研究機関ノードからの直接摂取。完全なTFA監査およびゼロ知識証明（ZKP）によるアテステーションを伴う [定義済み（ティア基準）] [未実装]（`ISSUES.ja.md` Issue #01〜#04、#06）。
+* **Assurance Level B（Verified / プロセス検証済み）：** 監査済みのR&Dワークフロー、再現可能な計算パイプライン、および検証済みの因果家系図を持つ査読・精査データセット。
+* **Assurance Level C（Entry / タイムスタンプ入口規格）：** 迅速な初期導入のための軽量な暗号学的ハッシュ化および出所タグ付け。後の追加監査によって上位ティアへアップグレード可能。
 
 また **Satori ZKP** により、企業や研究機関は、中核となる知的財産（IP）や機密性の高い生データの中身を外部へ一切開示することなく、「自社データセットやR&D失敗ログがTFA検証を通過した事実」のみをアテストできることを意図する。回路、ペイロードと物理テレメトリの束縛、メタデータ漏洩は未解決であり、現時点で確立した証明ではない [仮説] [未実装] [要実証]（`ISSUES.ja.md` Issue #04）。
 
@@ -107,10 +107,10 @@ $$T_{\text{hash}} = \Phi(NNS) \times \Delta I(PT) \times \mathcal{C}(W, IR, RF) 
 --------------------------------------------------------------------------------
 
 #### 6. リポジトリ構成（二層アーキテクチャ）
-本リポジトリは、公開されるオープンなプロトコル仕様（Tier 1）と、非公開のキャリブレーション中枢（Tier 2）を明確に分離している。
-* **Tier 1 — 公開プロトコル仕様（本リポジトリ / MITライセンス）：**
+本リポジトリは、公開されるオープンなプロトコル仕様（Public）と、非公開のキャリブレーション中枢（Foundry Core）を明確に分離している。
+* **Public — 公開プロトコル仕様（本リポジトリ / MITライセンス）：**
   * [`README.en.md`](./README.en.md) / [`README.ja.md`](./README.ja.md): 基本思想、構造モデル、および境界条件の定義。
-  * [`docs/01_architecture.en.md`](./docs/01_architecture.en.md) / [`.ja.md`](./docs/01_architecture.ja.md): TFAパイプライン詳細、Tier 1〜3定義、および敵対的攻撃への防御構造。
+  * [`docs/01_architecture.en.md`](./docs/01_architecture.en.md) / [`.ja.md`](./docs/01_architecture.ja.md): TFAパイプライン詳細、Assurance Level A〜3定義、および敵対的攻撃への防御構造。
   * [`docs/02_schema_api.en.md`](./docs/02_schema_api.en.md) / [`.ja.md`](./docs/02_schema_api.ja.md): 標準JSONスキーマ（Trust-Hash Certificate）および Validation API 仕様。
   * [`docs/03_zkp_lineage.en.md`](./docs/03_zkp_lineage.en.md) / [`.ja.md`](./docs/03_zkp_lineage.ja.md): Merkle-DAG家系図メカニズム、Satori ZKP回路、および時間遅延ミキシング仕様。
   * [`schemas/certificate/v1.0.json`](./schemas/certificate/v1.0.json): THC-v1 の機械可読な JSON Schema 定義実体。
@@ -120,16 +120,16 @@ $$T_{\text{hash}} = \Phi(NNS) \times \Delta I(PT) \times \mathcal{C}(W, IR, RF) 
   * [`SECURITY.en.md`](./SECURITY.en.md) / [`.ja.md`](./SECURITY.ja.md): 二層開示境界ルール、脆弱性報告ポリシー、および機関向け Foundry アクセス規定。
   * [`CONTRIBUTING.md`](./CONTRIBUTING.md) / [`.ja.md`](./CONTRIBUTING.ja.md) & [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) / [`.ja.md`](./CODE_OF_CONDUCT.ja.md): コントリビューションガイドおよびコミュニティ行動規範。
   * [`LICENSE`](./LICENSE) & [`CITATION.cff`](./CITATION.cff): MITライセンス全文および学術引用メタデータ。
-* **Tier 2 — Foundry Core（非公開 / 機関向けアクセス領域）：**
-  * 動的異常検知の重み付け、物理交差相関の閾値行列、カナリアトラップ混入率、およびTier 1マスター署名インフラ。
+* **Foundry Core（非公開 / 機関向けアクセス領域）：**
+  * 動的異常検知の重み付け、物理交差相関の閾値行列、カナリアトラップ混入率、およびAssurance Level Aマスター署名インフラ。
 
 --------------------------------------------------------------------------------
 
 #### 7. ガバナンスと機関向けアクセス
 特定の規制当局による接収や一方的な検閲を防ぐため、プロトコル規格の管理主体（非営利スチュワードシップ）と商用検証ファウンドリは法的に分離されており、複数法域にわたる閾値秘密分散（単一主体によるキルスイッチの不在を設計目標とする）による運用を目指す。法的な分離章と閾値方式は未確立である [仮説] [未実装]（`ISSUES.ja.md` Issue #09）。
 
-* **エンジニア・研究者の方へ：** 未解決の数理・暗号・スキーマ標準化課題については `ISSUES.ja.md`（および `ISSUES.en.md`）を参照されたい。Tier 1仕様に対するプルリクエストや形式的証明の提案を歓迎する。
-* **機関導入・Foundryアクセスのお問い合わせ：** Tier 1検証ノードの統合、保険数理リスクデータパイプラインの接続、またはFoundry Coreへのアクセスを希望する機関は、`SECURITY.ja.md` に記載された公開鍵を用いて暗号化通信にて連絡されたい。
+* **エンジニア・研究者の方へ：** 未解決の数理・暗号・スキーマ標準化課題については `ISSUES.ja.md`（および `ISSUES.en.md`）を参照されたい。Public仕様に対するプルリクエストや形式的証明の提案を歓迎する。
+* **機関導入・Foundryアクセスのお問い合わせ：** Assurance Level A検証ノードの統合、保険数理リスクデータパイプラインの接続、またはFoundry Coreへのアクセスを希望する機関は、`SECURITY.ja.md` に記載された公開鍵を用いて暗号化通信にて連絡されたい。
 
 --------------------------------------------------------------------------------
 

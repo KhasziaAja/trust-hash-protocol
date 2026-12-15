@@ -2,10 +2,10 @@
 
 外部の研究者、暗号学者、システムエンジニア、および法務専門家からの形式的数理批評、暗号学的証明、スキーマ改善案、および参照実装の提案を歓迎します[cite: 6]。
 
-## 1. 二層開示境界（Two-Tier Disclosure Boundary）
+## 1. 二層開示境界（Public / Foundry Core Disclosure Boundary）
 コントリビューションを提出する前に、`SECURITY.ja.md` で定義されている公開・非公開の境界線をご確認ください[cite: 8]：
-* **Tier 1（公開プロトコル仕様 — 本リポジトリ）：** プロトコル公理、構造ゲート方程式、THC-v1 シリアライズスキーマ、Validation API インターフェース、および Merkle-DAG 家系図メカニズム[cite: 8]。本リポジトリへのすべての貢献は **MIT ライセンス** の下で公開されます[cite: 8]。
-* **Tier 2（`[Foundry Core / Proprietary Calibration]`）：** 動的な判定閾値（$\theta_{\text{nns}}, \theta_{\text{pt}}, \theta_{\text{ao}}$）、特徴量重み付け行列、およびカナリアトラップ混入率は、敵対的過学習を防ぐため本リポジトリから意図的に除外されています[cite: 8]。本番運用向けの固定閾値をハードコードするプルリクエストは Tier 1 仕様にはマージされません。
+* **Public（公開プロトコル仕様 — 本リポジトリ）：** プロトコル公理、構造ゲート方程式、THC-v1 シリアライズスキーマ、Validation API インターフェース、および Merkle-DAG 家系図メカニズム[cite: 8]。本リポジトリへのすべての貢献は **MIT ライセンス** の下で公開されます[cite: 8]。
+* **Foundry Core（`[Foundry Core / Proprietary Calibration]`）：** 動的な判定閾値（$\theta_{\text{nns}}, \theta_{\text{pt}}, \theta_{\text{ao}}$）、特徴量重み付け行列、およびカナリアトラップ混入率は、敵対的過学習を防ぐため本リポジトリから意図的に除外されています[cite: 8]。本番運用向けの固定閾値をハードコードするプルリクエストは Assurance Level A 仕様にはマージされません。
 
 ## 2. 優先研究領域
 未解決の工学・暗号学・法務課題については `ISSUES.ja.md`（Issue #01 〜 #10）をご参照ください[cite: 2, 6]。プルリクエストを提出する際は以下の点にご留意ください：

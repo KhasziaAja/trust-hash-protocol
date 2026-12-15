@@ -1,25 +1,25 @@
 ### Security Policy & Institutional Foundry Access
-**Document ID:** TH-SEC-01 | **Layer:** Tier 1 (Public Protocol Specification)
+**Document ID:** TH-SEC-01 | **Layer:** Public ( Protocol Specification)
 
-#### 1. Two-Tier Disclosure Boundary
+#### 1. Public / Foundry Core Disclosure Boundary
 To preserve the adversarial integrity of the **Trust-Hash Protocol**, this repository enforces a strict cryptographic and operational separation between open standards and proprietary calibration infrastructure:
-* **Tier 1 (Public / Open Specification):** Protocol axioms, structural gate equations, THC-v1 serialization schemas, Validation API interfaces, and Merkle-DAG lineage mechanics are published openly under the MIT License for public audit and interoperability.
-* **Tier 2 (`[Foundry Core / Proprietary Calibration]`):** Dynamic anomaly detection weights, multi-modal cross-correlation thresholds ($\theta_{\text{nns}}, \theta_{\text{pt}}, \theta_{\text{ao}}$), canary-trap injection distributions, and Tier 1 master signing keys are strictly isolated from public repositories to prevent reverse-engineering and adversarial overfitting.
+* **Public ( / Open Specification):** Protocol axioms, structural gate equations, THC-v1 serialization schemas, Validation API interfaces, and Merkle-DAG lineage mechanics are published openly under the MIT License for public audit and interoperability.
+* **Foundry Core (`[Foundry Core / Proprietary Calibration]`):** Dynamic anomaly detection weights, multi-modal cross-correlation thresholds ($\theta_{\text{nns}}, \theta_{\text{pt}}, \theta_{\text{ao}}$), canary-trap injection distributions, and Assurance Level A master signing keys are strictly isolated from public repositories to prevent reverse-engineering and adversarial overfitting.
 
-#### 2. Vulnerability Disclosure Policy (Tier 1 Specifications)
+#### 2. Vulnerability Disclosure Policy (Assurance Level A Specifications)
 We welcome formal mathematical critiques, cryptographic proofs, and security audits targeting the open protocol specifications (TH-SPEC-01 through TH-SPEC-03).
 * **Non-Sensitive Architectural Bugs:** Standard schema edge cases or documentation ambiguities may be submitted via public GitHub Issues or Pull Requests.
 * **Critical Cryptographic / Bypass Vulnerabilities:** If you identify a theoretical or practical bypass against the Triple-Filter Audit (TFA) structural model, Satori ZKP circuits, or the claimed Temporal Chaffing anonymity properties [Hypothesis] (see `ISSUES.en.md` Issue #04), **do not disclose the exploit publicly**. Submit an encrypted report to the protocol stewardship security desk using the PGP key below.
 
 #### 3. Institutional & Foundry Core Access
-Access to **Tier 1 Anchor** signing nodes, high-throughput commercial distillation foundries, and actuarial risk underwriting endpoints is restricted to verified institutional partners (accredited research laboratories, enterprise R&D divisions, and regulated financial/reinsurance entities).
+Access to **Assurance Level A Anchor** signing nodes, high-throughput commercial distillation foundries, and actuarial risk underwriting endpoints is restricted to verified institutional partners (accredited research laboratories, enterprise R&D divisions, and regulated financial/reinsurance entities).
 Organizations seeking node onboarding or Foundry Core integration should submit an encrypted inquiry containing:
 1. Legal entity verification and jurisdiction of domicile.
 2. Intended domain category (e.g., AI pre-training corpus distillation, R&D telemetry attestation, or actuarial underwriting).
 3. Hardware Trusted Execution Environment (TEE) capability profile (Intel SGX, ARM TrustZone, or equivalent).
 
 #### 4. Encrypted Contact & Cryptographic Verification
-All sensitive vulnerability reports and institutional onboarding requests must be encrypted via PGP. Unencrypted inquiries requesting Tier 2 calibration parameters will be discarded without response.
+All sensitive vulnerability reports and institutional onboarding requests must be encrypted via PGP. Unencrypted inquiries requesting Foundry Core calibration parameters will be discarded without response.
 * **Security & Institutional Desk:** `KhasziaAja@proton.me`
 * **PGP Key Fingerprint:** `DA07 BEED A199 9007 EACB  A185 8841 4523 4142 CE3C`
 
