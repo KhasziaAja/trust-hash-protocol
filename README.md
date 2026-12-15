@@ -73,12 +73,12 @@ $$T_{\text{hash}} = \Phi(NNS) \times \Delta I(PT) \times \mathcal{C}(W, IR, RF) 
 
 --------------------------------------------------------------------------------
 
-#### 4. Tiered Verification & Privacy
+#### 4. Assurance-Level Verification & Privacy
 To balance rigorous cryptographic assurance with practical adoption costs, Trust-Hash defines three verification tiers:
 
-* **Tier 1 (Anchor / Hardware-Bound):** Direct ingestion from TEE-signed physical sensors, laboratory instruments, or verified institutional nodes with full TFA and Zero-Knowledge Proof (ZKP) attestation [Defined tier criteria] [Not implemented] (`ISSUES.en.md` Issue #01–#04, #06).
-* **Tier 2 (Verified / Process-Bound):** Audited R&D workflows, reproducible compute pipelines, and peer-validated datasets with verified causal lineage.
-* **Tier 3 (Entry / Timestamp-Bound):** Lightweight cryptographic hashing and origin tagging for rapid onboarding, upgradable to higher tiers upon subsequent audit.
+* **Assurance Level A (Anchor / Hardware-Bound):** Direct ingestion from TEE-signed physical sensors, laboratory instruments, or verified institutional nodes with full TFA and Zero-Knowledge Proof (ZKP) attestation [Defined tier criteria] [Not implemented] (`ISSUES.en.md` Issue #01–#04, #06).
+* **Assurance Level B (Verified / Process-Bound):** Audited R&D workflows, reproducible compute pipelines, and peer-validated datasets with verified causal lineage.
+* **Assurance Level C (Entry / Timestamp-Bound):** Lightweight cryptographic hashing and origin tagging for rapid onboarding, upgradable to higher tiers upon subsequent audit.
 
 Through **Satori ZKP**, organizations are intended to be able to attest that proprietary datasets or internal R&D failure logs passed TFA verification without exposing underlying intellectual property or raw sensitive payloads; the circuit, its binding of payload to physical telemetry, and metadata leakage are unresolved, so this is not yet an established proof [Hypothesis] [Not implemented] [Needs empirical validation] (`ISSUES.en.md` Issue #04).
 
@@ -106,30 +106,30 @@ The theoretical premise of Trust-Hash is invalidated if any of the following con
 
 --------------------------------------------------------------------------------
 
-#### 6. Repository Structure (Two-Tier Architecture)
+#### 6. Repository Structure (Public / Foundry Core Architecture)
 This repository separates open protocol specifications from proprietary calibration engines:
-* **Tier 1 — Public Protocol Specification (This Repository / MIT License):**
+* **Public Protocol Specification (This Repository / MIT License):**
   * [`README.en.md`](./README.en.md) / [`README.ja.md`](./README.ja.md): Core philosophy, structural model, and boundaries.
-  * [`docs/01_architecture.en.md`](./docs/01_architecture.en.md) / [`.ja.md`](./docs/01_architecture.ja.md): Detailed TFA pipeline, Tier 1–3 definitions, and adversarial defense topology.
+  * [`docs/01_architecture.en.md`](./docs/01_architecture.en.md) / [`.ja.md`](./docs/01_architecture.ja.md): Detailed TFA pipeline, Assurance Level A–C definitions, and adversarial defense topology.
   * [`docs/02_schema_api.en.md`](./docs/02_schema_api.en.md) / [`.ja.md`](./docs/02_schema_api.ja.md): Standard JSON schema (Trust-Hash Certificate) and Validation API specifications.
   * [`docs/03_zkp_lineage.en.md`](./docs/03_zkp_lineage.en.md) / [`.ja.md`](./docs/03_zkp_lineage.ja.md): Merkle-DAG lineage mechanics, Satori ZKP circuits, and temporal chaffing.
   * [`schemas/certificate/v1.0.json`](./schemas/certificate/v1.0.json): Machine-readable JSON Schema definition for THC-v1.
   * [`openapi.yaml`](./openapi.yaml): OpenAPI 3.1 specification for the Validation and Edge Ingestion APIs.
   * [`examples/thc_v1_tier1_zkp.json`](./examples/thc_v1_tier1_zkp.json): Reference THC-v1 certificate instance.
   * [`ISSUES.en.md`](./ISSUES.en.md) / [`.ja.md`](./ISSUES.ja.md): Open engineering, cryptographic, and legal research challenges (Issue #01 – #10).
-  * [`SECURITY.en.md`](./SECURITY.en.md) / [`.ja.md`](./SECURITY.ja.md): Two-tier boundary rules, vulnerability disclosure policy, and institutional Foundry access.
+  * [`SECURITY.en.md`](./SECURITY.en.md) / [`.ja.md`](./SECURITY.ja.md): Public / Foundry Core boundary rules, vulnerability disclosure policy, and institutional Foundry access.
   * [`CONTRIBUTING.md`](./CONTRIBUTING.md) / [`.ja.md`](./CONTRIBUTING.ja.md) & [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) / [`.ja.md`](./CODE_OF_CONDUCT.ja.md): Contribution guidelines and community standards.
   * [`LICENSE`](./LICENSE) & [`CITATION.cff`](./CITATION.cff): MIT License terms and academic citation metadata.
-* **Tier 2 — Foundry Core (Private / Institutional Access):**
-  * Dynamic anomaly weights, cross-correlation thresholds, canary-trap injection rates, and Tier 1 master signing infrastructure.
+* **Foundry Core (Private / Institutional Access):**
+  * Dynamic anomaly weights, cross-correlation thresholds, canary-trap injection rates, and Assurance Level A master signing infrastructure.
 
 --------------------------------------------------------------------------------
 
 #### 7. Governance & Institutional Access
 To prevent regulatory capture or unilateral censorship, protocol specification stewardship is intended to be separated from commercial verification foundries via multi-jurisdictional threshold key distribution, with no single-entity kill switch as a design goal; the legal charter and threshold scheme are not yet established [Hypothesis] [Not implemented] (`ISSUES.en.md` Issue #09).
 
-* **For Engineers & Researchers:** Review `ISSUES.en.md` (and `ISSUES.ja.md`) for open mathematical, cryptographic, and schema standardization challenges. Pull requests and formal proofs on Tier 1 specifications are welcome.
-* **For Institutional & Foundry Inquiries:** Organizations seeking Tier 1 verification node integration, actuarial risk data pipelines, or Foundry Core access may initiate encrypted contact via the institutional key listed in `SECURITY.en.md`.
+* **For Engineers & Researchers:** Review `ISSUES.en.md` (and `ISSUES.ja.md`) for open mathematical, cryptographic, and schema standardization challenges. Pull requests and formal proofs on Assurance Level A specifications are welcome.
+* **For Institutional & Foundry Inquiries:** Organizations seeking Assurance Level A verification node integration, actuarial risk data pipelines, or Foundry Core access may initiate encrypted contact via the institutional key listed in `SECURITY.en.md`.
 
 --------------------------------------------------------------------------------
 
