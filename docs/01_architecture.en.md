@@ -1,5 +1,5 @@
 ### System Architecture: Triple-Filter Audit & Adversarial Defense Topology
-**Document ID:** TH-SPEC-01 | **Layer:** Tier 1 (Public Protocol Specification)
+**Document ID:** TH-SPEC-01 | **Layer:** Public ( Protocol Specification)
 
 --------------------------------------------------------------------------------
 
@@ -74,14 +74,14 @@ $$T_{\text{hash}} = \Phi(NNS) \times \Delta I(PT) \times \mathcal{C}(W, IR, RF) 
 
 --------------------------------------------------------------------------------
 
-#### 3. Tiered Verification Levels
-To support incremental adoption without imposing prohibitive hardware requirements on early-stage workflows, Trust-Hash defines three discrete assurance tiers:
+#### 3. Assurance-Level Verification Levels
+To support incremental adoption without imposing prohibitive hardware requirements on early-stage workflows, Trust-Hash defines three discrete assurance levels:
 
-| Tier | Classification | Required Audit Gates | Typical Use Cases |
+| Assurance Level | Classification | Required Audit Gates | Typical Use Cases |
 | :--- | :--- | :--- | :--- |
-| **Tier 1** | **Anchor** *(Hardware-Bound)* | Full TFA (NNS + PT + AO/PoTD) + TEE Hardware Signature + Satori ZKP | High-stakes AI pre-training corpora (V-Fuel), actuarial risk underwriting, clinical trial telemetry, patented R&D verification. |
-| **Tier 2** | **Verified** *(Process-Bound)* | NNS + PT + Institutional Node Signature + Merkle Lineage | Reproducible software/engineering pipelines, peer-reviewed empirical datasets, audited operational logs. |
-| **Tier 3** | **Entry** *(Timestamp-Bound)* | Cryptographic Hash + Origin Metadata Tagging (Light Audit) | Rapid onboarding of legacy archives, preliminary R&D drafts, and initial timestamping (upgradable to Tier 2/1 via subsequent audit). |
+| **Assurance Level A** | **Anchor** *(Hardware-Bound)* | Full TFA (NNS + PT + AO/PoTD) + TEE Hardware Signature + Satori ZKP | High-stakes AI pre-training corpora (V-Fuel), actuarial risk underwriting, clinical trial telemetry, patented R&D verification. |
+| **Assurance Level B** | **Verified** *(Process-Bound)* | NNS + PT + Institutional Node Signature + Merkle Lineage | Reproducible software/engineering pipelines, peer-reviewed empirical datasets, audited operational logs. |
+| **Assurance Level C** | **Entry** *(Timestamp-Bound)* | Cryptographic Hash + Origin Metadata Tagging (Light Audit) | Rapid onboarding of legacy archives, preliminary R&D drafts, and initial timestamping (upgradable to Assurance Level B/1 via subsequent audit). |
 
 --------------------------------------------------------------------------------
 
@@ -97,7 +97,7 @@ Trust-Hash assumes an adversarial environment populated by rational actors attem
 * **Architectural Defense (Boundary-Seeking Topological Filter):** The PT stage evaluates vector displacement against existing knowledge manifolds. Under the hypothesized metric, redundant failures within already-mapped coordinates would yield $\Delta I(PT) \to 0$ and be rejected while still incurring submission gas/compute costs [Hypothesis] [Not implemented] (`../ISSUES.en.md` Issue #03).
 
 ##### 4.3 Verifier Node Collusion & Cartelization
-* **Threat Vector:** Institutional nodes authorized to co-sign Tier 1 or Tier 2 certificates are bribed or coerced to approve synthetic datasets or suppress adverse operational logs.
+* **Threat Vector:** Institutional nodes authorized to co-sign Assurance Level A or Assurance Level B certificates are bribed or coerced to approve synthetic datasets or suppress adverse operational logs.
 * **Architectural Defense (Canary-Trap Auditing & Slashing):** The verification network is proposed to periodically inject synthetic "canary payloads"—intended to be indistinguishable to verifiers—into the audit stream. Under the proposal, a verifier node that signs off on a canary payload would incur stake slashing, revocation of signing credentials, and retroactive tier downgrades of its historical attestations. The stake asset and amount, verifier entry conditions, equilibrium injection rate, error remedy, and legal enforceability of slashing are not yet defined [Hypothesis] [Not implemented] (`../ISSUES.en.md` Issue #05).
 
 ##### 4.4 Metadata Graph Side-Channel Leakage
@@ -109,4 +109,4 @@ Trust-Hash assumes an adversarial environment populated by rational actors attem
 #### 5. Bootstrap Mechanism: Pre-Distillation of Public Primary Corpora
 To overcome network cold-start deadlocks, the protocol supports **Autonomous Pre-Distillation** of existing open-access primary scientific and physical archives (e.g., peer-reviewed biomedical repositories, patent office bulk filings, and public meteorological/seismic sensor feeds).
 
-By running historical primary records through NNS and PT pipelines and publishing their Merkle-DAG lineage roots as open **Tier 2 V-Fuel Catalogs**, AI developers could ingest candidate training corpora whose contamination level would still need to be established; "uncontaminated" is not established by running the unresolved NNS/PT pipelines [Hypothesis] [Needs empirical validation] (`../ISSUES.en.md` Issue #02, #03, #08).
+By running historical primary records through NNS and PT pipelines and publishing their Merkle-DAG lineage roots as open **Assurance Level B V-Fuel Catalogs**, AI developers could ingest candidate training corpora whose contamination level would still need to be established; "uncontaminated" is not established by running the unresolved NNS/PT pipelines [Hypothesis] [Needs empirical validation] (`../ISSUES.en.md` Issue #02, #03, #08).

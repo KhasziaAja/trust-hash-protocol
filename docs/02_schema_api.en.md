@@ -1,6 +1,9 @@
 # Standard Schema & Validation API Specification
 
-**Document ID:** `TH-SPEC-02` | **Layer:** Tier 1 (Public Protocol Specification)
+
+> **Terminology correspondence:** Schema/API identifiers `assurance_tier`, `min_assurance_tier`, `lowest_ancestor_tier`, and enum values `TIER_1_ANCHOR` / `TIER_2_VERIFIED` / `TIER_3_ENTRY` are kept unchanged for compatibility; they denote Assurance Level A / B / C respectively (A strongest, C weakest; the effective level is pulled down to the weakest link). The disclosure layer is Public / Foundry Core; "Tier" is reserved for economic access / license tiers.
+
+**Document ID:** `TH-SPEC-02` | **Layer:** Public ( Protocol Specification)
 
 ## 1. Overview & Interoperability Principles
 
@@ -134,7 +137,7 @@ Specifies traversal of the upstream Merkle-DAG intended to detect whether any an
 }
 ```
 
-## 4. Edge Ingestion & Tier Upgrade Flow
+## 4. Edge Ingestion & Assurance-Level Upgrade Flow
 
-1. **Rapid Onboarding (`Tier 3`):** External R&D tools, IDE plugins, or edge gateways submit hashed process receipts via `POST /v1/ingest/entry` to establish immediate priority timestamps.
-2. **Asynchronous Distillation (`Tier 2` / `Tier 1`):** When physical TEE telemetry and iterative causal logs are attached, the payload would be routed through the TFA pipeline and upgraded to a `Tier 1` or `Tier 2` certificate, with the design goal of not breaking its original `Merkle-DAG` identity [Hypothesis] [Not implemented] (`../ISSUES.en.md` Issue #06). Physical (Tier 1) evidence about the generation process cannot be created retroactively; an upgrade can at most attest evidence that existed at generation time and became verifiable later, and the state transition (certificate ID, issuance time, signatures, parent references) is not yet defined.
+1. **Rapid Onboarding (`Assurance Level C`):** External R&D tools, IDE plugins, or edge gateways submit hashed process receipts via `POST /v1/ingest/entry` to establish immediate priority timestamps.
+2. **Asynchronous Distillation (`Assurance Level B` / `Assurance Level A`):** When physical TEE telemetry and iterative causal logs are attached, the payload would be routed through the TFA pipeline and upgraded to a `Assurance Level A` or `Assurance Level B` certificate, with the design goal of not breaking its original `Merkle-DAG` identity [Hypothesis] [Not implemented] (`../ISSUES.en.md` Issue #06). Physical (Assurance Level A) evidence about the generation process cannot be created retroactively; an upgrade can at most attest evidence that existed at generation time and became verifiable later, and the state transition (certificate ID, issuance time, signatures, parent references) is not yet defined.
