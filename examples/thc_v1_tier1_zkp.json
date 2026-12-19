@@ -1,6 +1,6 @@
 {
-  "$schema": "https://trust-hash.org/schemas/certificate/v1.0.json",
-  "protocol_version": "1.0.0",
+  "$schema": "https://trust-hash.org/schemas/certificate/v1.1.json",
+  "protocol_version": "1.1.0",
   "certificate_id": "thc:sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
   "issued_at": "2026-11-21T11:30:00Z",
   "assurance_tier": "TIER_1_ANCHOR",
@@ -38,8 +38,30 @@
     "proof_blob": "0x1a9f8c...e402b1",
     "public_inputs": [
       "0x9f86d081...",
+      "0x11111111... (parameter_commitment)",
+      "0x22222222... (circuit_hash)",
+      "0x33333333... (verification_key_hash)",
       "0x00000001"
     ]
+  },
+  "calibration_binding": {
+    "parameter_set_id": "ps-example-0001",
+    "parameter_commitment": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "circuit_id": "satori-zkp-groth16-v1",
+    "circuit_hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "verification_key_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "proof_system": "groth16-example",
+    "schema_version": "1.1",
+    "issuer_key_id": "did:th:verifier:ch-zurich-04#key-1",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_until": "2027-02-01T00:00:00Z",
+    "revocation_ref": "registry-example:v1:position-0001"
+  },
+  "layer0_receipt_binding": {
+    "receipt_id": "l0rcpt:example-0001",
+    "receipt_hash": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+    "device_class": "EXAMPLE_CLASS",
+    "assurance_level": "A"
   },
   "issuer_signature": {
     "node_id": "did:th:verifier:ch-zurich-04",

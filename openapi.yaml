@@ -86,6 +86,19 @@ paths:
                     type: string
                     format: date-time
                     example: "2026-11-21T11:31:05Z"
+                  calibration_binding:
+                    type: object
+                    description: >-
+                      Echo of the certificate's calibration_binding envelope
+                      (schema v1.1, see docs/02_schema_api.en.md section 2.2):
+                      parameter_set_id, parameter_commitment, circuit_id,
+                      circuit_hash, verification_key_hash, proof_system,
+                      schema_version, issuer_key_id, valid_from, valid_until,
+                      revocation_ref. Absent for legacy v1.0 certificates, whose
+                      calibration identity is unverified. Presence of the echo
+                      is an operator assertion until the append-only parameter
+                      registry exists [Not implemented].
+                    additionalProperties: true
 
   /v1/lineage/{certificate_id}/purity:
     get:

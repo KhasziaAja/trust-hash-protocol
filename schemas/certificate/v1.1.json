@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trust-hash.org/schemas/certificate/v1.1.json",
+  "title": "Trust-Hash Certificate (THC-v1.1)",
+  "description": "Deterministic provenance and thermodynamic distillation attestation manifest for the Trust-Hash Protocol. v1.1 adds the mandatory calibration_binding envelope (batch 4 (A)): identity, consistency, validity window, and attribution of the non-public calibration parameter set are publicly verifiable, while the parameter values themselves remain non-public [Bound but non-public]. Registry/verifier infrastructure is [Not implemented].",
+  "type": "object",
+  "required": [
+    "$schema",
+    "protocol_version",
+    "certificate_id",
+    "issued_at",
+    "assurance_tier",
+    "payload_binding",
+    "tfa_attestation",
+    "lineage_graph",
+    "calibration_binding",
+    "issuer_signature"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri",
+      "const": "https://trust-hash.org/schemas/certificate/v1.1.json"
+    },
+    "protocol_version": {
+      "type": "string",
+      "pattern": "^1\\.1\\.[0-9]+$"
+    },
+    "certificate_id": {
+      "type": "string",
+      "pattern": "^thc:sha256:[a-f0-9]{64}$"
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assurance_tier": {
+      "type": "string",
+      "enum": [
+        "TIER_1_ANCHOR",
+        "TIER_2_VERIFIED",
+        "TIER_3_ENTRY"
+      ]
+    },
+    "payload_binding": {
+      "type": "object",
+      "required": [
+        "content_hash",
+        "domain_category",
+        "privacy_mode"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "content_hash": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "domain_category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "privacy_mode": {
+          "type": "string",
+          "enum": [
+            "PUBLIC_CLEAR",
+            "ZKP_SHIELDED"
+          ]
+        }
+      }
+    },
+    "tfa_attestation": {
+      "type": "object",
+      "required": [
+        "composite_trust_score",
+        "nns_naturalness",
+        "pt_causal_integrity",
+        "ao_physical_alibi"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "composite_trust_score": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "nns_naturalness": {
+          "type": "object",
+          "required": [
+            "passed"
+          ],
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            },
+            "entropy_grade": {
+              "type": "string"
+            }
+          }
+        },
+        "pt_causal_integrity": {
+          "type": "object",
+          "required": [
+            "passed"
+          ],
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            },
+            "iteration_depth": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "frontier_expansion": {
+              "type": "boolean"
+            }
+          }
+        },
+        "ao_physical_alibi": {
+          "type": "object",
+          "required": [
+            "passed"
+          ],
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            },
+            "tee_attestation_type": {
+              "type": "string"
+            },
+            "cross_modal_sync": {
+              "type": "string",
+              "enum": [
+                "VERIFIED",
+                "NOT_APPLICABLE",
+                "FAILED"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "lineage_graph": {
+      "type": "object",
+      "required": [
+        "merkle_dag_root",
+        "parent_certificates",
+        "rollup_batch_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "merkle_dag_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_certificates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^thc:sha256:[a-f0-9]{64}$"
+          }
+        },
+        "rollup_batch_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "zkp_proof": {
+      "type": "object",
+      "required": [
+        "circuit_id",
+        "proof_blob",
+        "public_inputs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "circuit_id": {
+          "type": "string"
+        },
+        "proof_blob": {
+          "type": "string"
+        },
+        "public_inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ordered public inputs. For v1.1 certificates the sequence MUST include parameter_commitment, circuit_hash, and verification_key_hash from calibration_binding (after the payload commitment), so the proof is bound to the calibration set and cannot be re-presented under a different envelope."
+        }
+      }
+    },
+    "calibration_binding": {
+      "type": "object",
+      "description": "Calibration binding envelope. Binds this certificate to the exact non-public parameter set, circuit, and verification key that produced the judgment, without disclosing parameter values. parameter_commitment MUST be salted (or a Merkle root over individually salted leaves): a plain hash of low-entropy thresholds is dictionary-attackable. Where zkp_proof is present, parameter_commitment, circuit_hash, and verification_key_hash MUST also appear in zkp_proof.public_inputs (in that order, after the payload commitment), and the circuit MUST constrain any threshold witness to be an opening of parameter_commitment.",
+      "required": [
+        "parameter_set_id",
+        "parameter_commitment",
+        "circuit_id",
+        "circuit_hash",
+        "verification_key_hash",
+        "proof_system",
+        "schema_version",
+        "issuer_key_id",
+        "valid_from",
+        "valid_until",
+        "revocation_ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "parameter_set_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Opaque version ID of the calibration parameter set. Contains no parameter values."
+        },
+        "parameter_commitment": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Salted commitment to the parameter set (salt non-public; disclosed only under vetted audit), or Merkle root over individually salted leaves. Never a plain hash of low-entropy values."
+        },
+        "circuit_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Circuit identifier + version. MUST match zkp_proof.circuit_id when a proof is present."
+        },
+        "circuit_hash": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Hash of the circuit definition (constraint system)."
+        },
+        "verification_key_hash": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Hash of the verification key. If thresholds are circuit constants, this indirectly binds them; if thresholds are witnesses, the opening constraint against parameter_commitment is what binds them."
+        },
+        "proof_system": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Proof system name + version."
+        },
+        "schema_version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Certificate schema version this envelope conforms to."
+        },
+        "issuer_key_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Identifier of the key that approved/issued under this parameter set (attribution)."
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "supersedes": {
+          "type": "string",
+          "description": "parameter_set_id replaced by this set (optional)."
+        },
+        "revocation_ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Reference for querying revocation status of this parameter set (registry version + position)."
+        }
+      }
+    },
+    "issuer_signature": {
+      "type": "object",
+      "required": [
+        "node_id",
+        "algorithm",
+        "signature"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "type": "string"
+        },
+        "algorithm": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "string"
+        }
+      }
+    },
+    "layer0_receipt_binding": {
+      "type": "object",
+      "description": "Optional binding to the Layer 0 (physical-oracle-spec) device attestation receipt that grounded this certificate, closing the layer boundary: the certificate names the exact receipt, its hash, and the device class / Assurance Level asserted there. Presence does not by itself prove the telemetry accompanied this payload's generation process [Hypothesis] [Not implemented].",
+      "required": [
+        "receipt_id",
+        "receipt_hash"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "receipt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "receipt_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "o_phys_commitment": {
+          "type": "string",
+          "description": "Commitment to the O_phys value asserted by the receipt (rounded/committed disclosure; raw gate components are not published)."
+        },
+        "device_class": {
+          "type": "string"
+        },
+        "assurance_level": {
+          "type": "string",
+          "description": "Assurance Level asserted by the Layer 0 receipt (A strongest, C weakest)."
+        }
+      }
+    }
+  }
+}
