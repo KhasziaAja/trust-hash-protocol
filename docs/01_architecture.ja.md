@@ -77,9 +77,9 @@ $$T_{\text{hash}} = \Phi(NNS) \times \Delta I(PT) \times \mathcal{C}(W, IR, RF) 
 #### 3. 信頼の階層格付け（Assurance-Level Verification Levels）
 初期導入ワークフローに過度なハードウェア要件を課すことなく段階的な普及を支援するため、Trust-Hashは3段階の保証レベルを定義する。
 
-| ティア | 分類 | 必須監査ゲート | 主なユースケース |
+| ティア | 分類 | 必須監査ゲート | 想定ユースケース [仮説] |
 | :--- | :--- | :--- | :--- |
-| **Assurance Level A** | **Anchor** *(ハードウェア直結)* | 完全TFA（NNS + PT + AO/PoTD） + TEEハードウェア署名 + Satori ZKP | 高純度AI事前学習コーパス（V-Fuel）、保険数理リスク引受、臨床試験テレメトリ、特許R&D検証。 |
+| **Assurance Level A** | **Anchor** *(ハードウェア直結)* | 完全TFA（NNS + PT + AO/PoTD） + TEEハードウェア署名 + Satori ZKP | 高純度AI事前学習コーパス（V-Fuel）。保険数理リスク引受・臨床試験テレメトリ・特許R&D検証は研究目標に留まり、会計・保険引受・臨床・特許法上の承認は未確立で、法域別の法的分析も未実施である [仮説] [未実装]。 |
 | **Assurance Level B** | **Verified** *(プロセス検証済)* | NNS + PT + 認証機関ノード署名 + Merkle家系図 | 再現可能なソフトウェア・工学パイプライン、査読済み実証データセット、監査済み稼働ログ。 |
 | **Assurance Level C** | **Entry** *(タイムスタンプ入口)* | 暗号学的ハッシュ + 出所メタデータタグ付け（軽量監査） | 既存アーカイブの迅速なオンボーディング、初期R&Dドラフト、先願タイムスタンプ刻印（事後監査によりAssurance Level B/1へ昇格可能）。 |
 
