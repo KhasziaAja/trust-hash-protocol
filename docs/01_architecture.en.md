@@ -77,9 +77,9 @@ $$T_{\text{hash}} = \Phi(NNS) \times \Delta I(PT) \times \mathcal{C}(W, IR, RF) 
 #### 3. Assurance-Level Verification Levels
 To support incremental adoption without imposing prohibitive hardware requirements on early-stage workflows, Trust-Hash defines three discrete assurance levels:
 
-| Assurance Level | Classification | Required Audit Gates | Typical Use Cases |
+| Assurance Level | Classification | Required Audit Gates | Intended Use Cases [Hypothesis] |
 | :--- | :--- | :--- | :--- |
-| **Assurance Level A** | **Anchor** *(Hardware-Bound)* | Full TFA (NNS + PT + AO/PoTD) + TEE Hardware Signature + Satori ZKP | High-stakes AI pre-training corpora (V-Fuel), actuarial risk underwriting, clinical trial telemetry, patented R&D verification. |
+| **Assurance Level A** | **Anchor** *(Hardware-Bound)* | Full TFA (NNS + PT + AO/PoTD) + TEE Hardware Signature + Satori ZKP | High-stakes AI pre-training corpora (V-Fuel); actuarial risk underwriting, clinical trial telemetry, and patented R&D verification are research targets only — accounting, insurance-underwriting, clinical, and patent-law recognition are not established and no jurisdiction-specific legal analysis has been done [Hypothesis] [Not implemented]. |
 | **Assurance Level B** | **Verified** *(Process-Bound)* | NNS + PT + Institutional Node Signature + Merkle Lineage | Reproducible software/engineering pipelines, peer-reviewed empirical datasets, audited operational logs. |
 | **Assurance Level C** | **Entry** *(Timestamp-Bound)* | Cryptographic Hash + Origin Metadata Tagging (Light Audit) | Rapid onboarding of legacy archives, preliminary R&D drafts, and initial timestamping (upgradable to Assurance Level B/1 via subsequent audit). |
 

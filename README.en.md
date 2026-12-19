@@ -129,7 +129,7 @@ This repository separates open protocol specifications from proprietary calibrat
 To prevent regulatory capture or unilateral censorship, protocol specification stewardship is intended to be separated from commercial verification foundries via multi-jurisdictional threshold key distribution, with no single-entity kill switch as a design goal; the legal charter and threshold scheme are not yet established [Hypothesis] [Not implemented] (`ISSUES.en.md` Issue #09).
 
 * **For Engineers & Researchers:** Review `ISSUES.en.md` (and `ISSUES.ja.md`) for open mathematical, cryptographic, and schema standardization challenges. Pull requests and formal proofs on Assurance Level A specifications are welcome.
-* **For Institutional & Foundry Inquiries:** Organizations seeking Assurance Level A verification node integration, actuarial risk data pipelines, or Foundry Core access may initiate encrypted contact via the institutional key listed in `SECURITY.en.md`.
+* **For Institutional & Foundry Inquiries:** Organizations interested in research-stage discussion of Assurance Level A verification node integration, actuarial risk data pipelines, or Foundry Core access may initiate encrypted contact via the institutional key listed in `SECURITY.en.md`. No production integration, accounting treatment, or insurance-underwriting use is established at this stage [Hypothesis] [Not implemented].
 
 --------------------------------------------------------------------------------
 
