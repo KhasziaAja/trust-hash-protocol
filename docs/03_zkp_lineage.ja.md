@@ -52,10 +52,10 @@ $$
 \exists (X, W_{\text{phys}}) \quad \text{s.t.} \quad \begin{cases} \text{Commit}(X, r) = C_X \\ \text{VerifyTEE}(W_{\text{phys}}, \text{pk}_{\text{hw}}) = 1 \\ \Phi(NNS(X)) \ge \theta_{\text{nns}} \\ \Delta I(PT(X)) \ge \theta_{\text{pt}} \\ \mathcal{C}(W_{\text{phys}}) \ge \theta_{\text{ao}} \end{cases}
 $$
 
-* **公開入力（Public Inputs）：** コミットメントハッシュ $C_X$、ハードウェアルート公開鍵 $\text{pk}_{\text{hw}}$、保証ティア分類、および親 Merkle-DAG ルート。
+* **公開入力（Public Inputs）：** コミットメントハッシュ $C_X$、ハードウェアルート公開鍵 $\text{pk}_{\text{hw}}$、保証ティア分類、親 Merkle-DAG ルート、および証明書スキーマ v1.1 以降必須の、証明書の `calibration_binding` エンベロープに含まれる `parameter_commitment` / `circuit_hash` / `verification_key_hash`（`02_schema_api.ja.md` §2.2参照）。閾値witness $\theta_{\text{nns}}, \theta_{\text{pt}}, \theta_{\text{ao}}$ は回路内で `parameter_commitment` の開示であるよう制約されなければならない [定義済み（要件）] [未実装]。
 * **非公開証人（Private Witnesses）：** 生ペイロード $X$、ブラインディング係数 $r$、中間 R&D 状態遷移履歴、および生のマルチモーダルセンサー波形 $W_{\text{phys}}$。
 
-*（※注記：動的な判定閾値* $\theta_{\text{nns}}, \theta_{\text{pt}}, \theta_{\text{ao}}$ *は、`[Foundry Core / Proprietary Calibration]` からのブラインド・コミットメント更新を通じて注入されるため、回路の検証ロジックは静的な公開定数から切り離された状態に保たれる。現行の命題は、$W_{\text{phys}}$ が $X$ の生成プロセス（同一の実行・時間窓・計算）に伴ったものであることを束縛しておらず、閾値コミットメント・回路ID・検証鍵の版も公開入力に含まれていない。したがって検証者は現時点で公開仕様だけからは、どの閾値を証明したのか、その物理テレメトリが当該ペイロードに伴っていたのかを判別できない。生成プロセスの証明は未確立である [仮説] [未実装]。）*
+*（※注記：動的な判定閾値* $\theta_{\text{nns}}, \theta_{\text{pt}}, \theta_{\text{ao}}$ *は、`[Foundry Core / Proprietary Calibration]` からのブラインド・コミットメント更新を通じて注入されるため、回路の検証ロジックは静的な公開定数から切り離された状態に保たれる。現行の命題は、$W_{\text{phys}}$ が $X$ の生成プロセス（同一の実行・時間窓・計算）に伴ったものであることを束縛しておらず、現行公開回路では閾値コミットメント・回路ID・検証鍵の版はまだ公開入力に含まれていない（上記v1.1束縛要件は仕様定義済みだが [未実装]）。したがって検証者は現時点で公開仕様だけからは、どの閾値を証明したのか、その物理テレメトリが当該ペイロードに伴っていたのかを判別できない。生成プロセスの証明は未確立である [仮説] [未実装]。）*
 
 ## 4. メタデータのサイドチャネル防衛：時間遅延ミキシング
 
