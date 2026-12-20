@@ -4,6 +4,8 @@
 *Decentralization is a design goal, not an established property of the current specification [Hypothesis] [Not implemented] (`ISSUES.en.md` Issue #05, #09). Key management, threshold setting, and API operation are not yet shown to be decentralized.*
 > **Maturity tags** (used throughout this repository): **[Defined]** = the format, rule, or interface is specified in the public text; **[Hypothesis]** = a design claim whose mechanism is not yet established; **[Not implemented]** = no implementation or computable procedure is provided in the public specification; **[Needs empirical validation]** = the claim requires measurement, calibration, or adversarial testing that has not yet been reported. A claim tagged [Hypothesis], [Not implemented], or [Needs empirical validation] is conditional on the open items cited next to it in `ISSUES.en.md` and must not be read as a present-tense guarantee.
 
+> **Core hypothesis [Hypothesis]:** Genuine physical measurement and iterative labor carry unavoidable costs, and forgery costs more than that; therefore, proving origin and process can stop synthetic-data contamination at the entrance. Falsifiability conditions are stated in Section 5.
+
 *"Because you wouldn't consume food without knowing its ingredients and origin, AI models and critical systems should not consume data without verifiable physical provenance."*
 
 --------------------------------------------------------------------------------
