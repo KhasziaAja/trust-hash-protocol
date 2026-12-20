@@ -86,6 +86,17 @@ Trust-Hashは、既存のコンテナレベル署名規格（**C2PA**、**W3C DI
 
 *（※注記：生のセンサー波形データ、正確なフィルター閾値、およびカナリアトラップ判定フラグは証明書のシリアライズ前に除去され、`[Foundry Core / Proprietary Calibration]` 内に隔離保持される。）*
 
+### 2.2 束縛エンベロープ（`calibration_binding`、スキーマ v1.1）[定義済み（形式）] [未実装（発行・レジストリ）]
+
+フィルター閾値・因子関数・重み・canary注入率は設計として `[Foundry Core / Proprietary Calibration]` 側に非公開で置かれるため、公開仕様だけではスコアを再現できない。スキーマ **v1.1**（`../schemas/certificate/v1.1.json`）が追加するのは「どのパラメータ集合で判定したか」の検証可能性である。v1.1証明書はすべて `calibration_binding` エンベロープ（`parameter_set_id`、`parameter_commitment`、`circuit_id`、`circuit_hash`、`verification_key_hash`、`proof_system`、`schema_version`、`issuer_key_id`、`valid_from` / `valid_until`、任意の `supersedes`、`revocation_ref`）を必須で伴う。これはプロフィールリポジトリの正準境界ポリシー（Public / Foundry Core Boundary & Calibration Binding Policy）に従う。
+
+- **public inputへの束縛。** `zkp_proof` がある場合、`parameter_commitment` / `circuit_hash` / `verification_key_hash` はこの順で（ペイロードコミットメントの後に）`zkp_proof.public_inputs` に含まれなければならず、`calibration_binding.circuit_id` は `zkp_proof.circuit_id` と一致しなければならない。ここでの閾値は回路定数ではなくコミットメント更新で注入されるwitnessであるため、回路は「閾値witnessが `parameter_commitment` の開示であること」を制約しなければならない。この制約がなければ、証明者は本物らしく見えるエンベロープの下で任意の閾値に対して証明できてしまう。本制約はここで仕様として定義するが、公開済み回路には未実装である [未実装]（`../ISSUES.ja.md` Issue #04）。
+- **ソルト規則。** `parameter_commitment` はソルト付き（ソルトは非公開、開示は審査制監査時のみ）か、葉ごとにソルトしたMerkle rootでなければならない。低エントロピーな閾値の素のハッシュは辞書攻撃で逆算され、秘匿目的と衝突する。
+- **レジストリ照合。** `parameter_set_id` と `revocation_ref` は、追記のみのパラメータ・レジストリ（集合ID → コミットメント／回路ハッシュ／検証鍵ハッシュ／有効期間／承認署名）に対してのみ意味を持つ。レジストリ自体は [未実装] であり、それが存在するまで検証者が確認できるのはエンベロープの内部整合性までで、その集合が承認されていたこと・失効していないことは確認できない。
+- **格付け。** v1.1証明書の校正の同一性・一貫性・有効期間・帰属は [Bound but non-public] であり、秘匿された閾値・因子関数の妥当性は審査制監査と実証を待つ [Unverified] のままである。旧 **v1.0** 証明書はエンベロープを持たず、その校正の同一性は [Unverified] であり、検証者は束縛済みであるかのように提示してはならない。
+- **Layer 0束縛。** 任意の `layer0_receipt_binding`（`receipt_id`、`receipt_hash`、任意の `o_phys_commitment`、`device_class`、`assurance_level`）は、本証明書の接地根拠と主張される physical-oracle-spec のattestationレシートを特定する。層間の参照の欠落はこれで閉じるが、テレメトリが当該ペイロードの生成プロセスに伴っていたこと自体の証明にはならない [仮説] [未実装]。
+
+
 ## 3. Validation API 仕様（REST / gRPC）
 
 下流のシステムは、ステートレスな **Validation API** へ照会することで、証明書の真正性検証、情報家系図（リネージ）の純度監査、および未検証の合成データの除外を行うことが想定されている [定義済み（インターフェース）] [未実装]。
