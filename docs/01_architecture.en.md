@@ -110,3 +110,10 @@ Trust-Hash assumes an adversarial environment populated by rational actors attem
 To overcome network cold-start deadlocks, the protocol supports **Autonomous Pre-Distillation** of existing open-access primary scientific and physical archives (e.g., peer-reviewed biomedical repositories, patent office bulk filings, and public meteorological/seismic sensor feeds).
 
 By running historical primary records through NNS and PT pipelines and publishing their Merkle-DAG lineage roots as open **Assurance Level B V-Fuel Catalogs**, AI developers could ingest candidate training corpora whose contamination level would still need to be established; "uncontaminated" is not established by running the unresolved NNS/PT pipelines [Hypothesis] [Needs empirical validation] (`../ISSUES.en.md` Issue #02, #03, #08).
+
+## Grounding & Verification Requirements (batch 4 B-2)
+
+Status note (2026-12-20): the claims below remain [Hypothesis] / [Unverified]. This section does not ground them; it specifies exactly what evidence would be required before any of them may be stated as established, and cites only official sources verified on 2026-12-20. No legal conclusion is asserted.
+
+### B2-10 (trust-hash side). Royalty/accounting claims depend on the distribution layer
+- Any royalty, accounting-recognition, or underwriting use of Trust-Hash certificates inherits the grounding state of the distribution layer (DLPS docs/03, B2-10): deterministic payout arithmetic given a bound parameter set, with parameter adequacy and alpha objectivity [Unverified]. Certificate validity therefore must not be presented as establishing the correctness of a royalty amount, an accounting treatment, or an underwriting decision; those require, respectively, the DLPS variable-completeness table, jurisdiction-specific accounting analysis, and actuarial validation — none of which exists yet.
